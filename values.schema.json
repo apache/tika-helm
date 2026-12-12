@@ -3,7 +3,7 @@
   "additionalProperties": false,
   "properties": {
     "affinity": {
-      "additionalProperties": false,
+      "additionalProperties": true,
       "description": "Affinity rules for pod scheduling",
       "required": [],
       "title": "affinity",
@@ -83,6 +83,16 @@
       "title": "config",
       "type": "object"
     },
+    "env": {
+      "default": [],
+      "description": "Environment variables to set in the Tika container",
+      "items": {
+        "type": "object"
+      },
+      "required": [],
+      "title": "env",
+      "type": "array"
+    },
     "fullnameOverride": {
       "default": "",
       "description": "Override the full name of the release",
@@ -142,11 +152,20 @@
       "additionalProperties": false,
       "properties": {
         "annotations": {
-          "additionalProperties": false,
+          "additionalProperties": {
+            "type": "string"
+          },
           "description": "Annotations for the ingress resource",
           "required": [],
           "title": "annotations",
           "type": "object"
+        },
+        "className": {
+          "default": "",
+          "description": "IngressClass name for the ingress resource",
+          "required": [],
+          "title": "className",
+          "type": "string"
         },
         "enabled": {
           "default": false,
@@ -298,14 +317,18 @@
       "type": "object"
     },
     "nodeSelector": {
-      "additionalProperties": false,
+      "additionalProperties": {
+        "type": "string"
+      },
       "description": "Node selector for pod scheduling",
       "required": [],
       "title": "nodeSelector",
       "type": "object"
     },
     "podAnnotations": {
-      "additionalProperties": false,
+      "additionalProperties": {
+        "type": "string"
+      },
       "description": "Annotations to add to the Tika pods",
       "required": [],
       "title": "podAnnotations",
@@ -602,6 +625,15 @@
     "service": {
       "additionalProperties": false,
       "properties": {
+        "annotations": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Annotations for the Tika service",
+          "required": [],
+          "title": "annotations",
+          "type": "object"
+        },
         "port": {
           "default": 9998,
           "description": "Port for the Tika service",
@@ -626,10 +658,11 @@
     },
     "serviceAccount": {
       "additionalProperties": false,
-      "description": "Environment variables to set in the container\nFor example:\nenv:\n  - name: SOME_VAR\n    value: \"some value\"\nenv: []",
       "properties": {
         "annotations": {
-          "additionalProperties": false,
+          "additionalProperties": {
+            "type": "string"
+          },
           "description": "Annotations to add to the service account",
           "required": [],
           "title": "annotations",

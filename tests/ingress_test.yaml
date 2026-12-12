@@ -40,3 +40,20 @@ tests:
       - lengthEqual:
           path: spec.rules
           count: 1
+
+  - it: should set ingress class name and annotations
+    capabilities:
+      majorVersion: 1
+      minorVersion: 20
+    set:
+      ingress.enabled: true
+      ingress.className: nginx
+      ingress.annotations:
+        nginx.ingress.kubernetes.io/proxy-body-size: 100m
+    asserts:
+      - equal:
+          path: spec.ingressClassName
+          value: nginx
+      - equal:
+          path: metadata.annotations["nginx.ingress.kubernetes.io/proxy-body-size"]
+          value: 100m

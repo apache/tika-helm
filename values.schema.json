@@ -124,7 +124,7 @@
           "type": "string"
         },
         "tag": {
-          "default": "4.0.0-1-full",
+          "default": "4.3.0-1-full",
           "description": "Overrides the image tag whose default is the chart appVersion",
           "required": [],
           "title": "tag",

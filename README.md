@@ -222,6 +222,15 @@ false
 			<td>Base URL for the Tika service</td>
 		</tr>
 		<tr>
+			<td>env</td>
+			<td>list</td>
+			<td><pre lang="json">
+[]
+</pre>
+</td>
+			<td>Environment variables to set in the Tika container</td>
+		</tr>
+		<tr>
 			<td>fullnameOverride</td>
 			<td>string</td>
 			<td><pre lang="json">
@@ -274,6 +283,15 @@ false
 </pre>
 </td>
 			<td>Annotations for the ingress resource</td>
+		</tr>
+		<tr>
+			<td>ingress.className</td>
+			<td>string</td>
+			<td><pre lang="json">
+""
+</pre>
+</td>
+			<td>IngressClass name for the ingress resource</td>
 		</tr>
 		<tr>
 			<td>ingress.enabled</td>
@@ -566,6 +584,15 @@ true
 </pre>
 </td>
 			<td>Seccomp profile for the container (required by Pod Security Standard "restricted")</td>
+		</tr>
+		<tr>
+			<td>service.annotations</td>
+			<td>object</td>
+			<td><pre lang="json">
+{}
+</pre>
+</td>
+			<td>Annotations for the Tika service</td>
 		</tr>
 		<tr>
 			<td>service.port</td>

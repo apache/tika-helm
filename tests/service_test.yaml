@@ -39,3 +39,12 @@ tests:
       - equal:
           path: spec.ports[0].port
           value: 9998
+
+  - it: should add service annotations
+    set:
+      service.annotations:
+        service.beta.kubernetes.io/aws-load-balancer-internal: "true"
+    asserts:
+      - equal:
+          path: metadata.annotations["service.beta.kubernetes.io/aws-load-balancer-internal"]
+          value: "true"

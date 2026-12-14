@@ -35,7 +35,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: norwoodj/helm-docs
-          VERSION: latest
+          VERSION: v1.14.2
         run: |
           set -euo pipefail
 
